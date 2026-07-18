@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Predict - Steel Energy</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background-color: #f4f6f8; }
+        nav { background-color: #2c3e50; padding: 15px 30px; }
+        nav a { color: white; text-decoration: none; margin-right: 25px; font-size: 16px; }
+        nav a:hover { text-decoration: underline; }
+        .content { padding: 40px; max-width: 700px; }
+        h1 { color: #2c3e50; }
+        form { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+        label { display: block; margin-top: 12px; font-weight: bold; color: #34495e; }
+        input, select { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+        button { margin-top: 20px; padding: 10px 20px; background-color: #2c3e50; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 15px; }
+        button:hover { background-color: #34495e; }
+        .result { margin-top: 25px; padding: 20px; background-color: #eafaf1; border-left: 5px solid #27ae60; font-size: 18px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/predict">Prediction</a>
+    </nav>
+    <div class="content">
+        <h1>Predict Energy Consumption</h1>
+        <form method="post" action="/predict">
+            <label>Lagging Current Reactive Power (kVarh)</label>
+            <input type="number" step="any" name="lagging_reactive_power" required>
+
+            <label>Leading Current Reactive Power (kVarh)</label>
+            <input type="number" step="any" name="leading_reactive_power" required>
+
+            <label>CO2 (tCO2)</label>
+            <input type="number" step="any" name="co2" required>
+
+            <label>Lagging Current Power Factor</label>
+            <input type="number" step="any" name="lagging_power_factor" required>
+
+            <label>Leading Current Power Factor</label>
+            <input type="number" step="any" name="leading_power_factor" required>
+
+            <label>NSM (Number of Seconds from Midnight)</label>
+            <input type="number" step="any" name="nsm" required>
+
+            <label>Hour of Day (0-23)</label>
+            <input type="number" min="0" max="23" name="hour" required>
+
+            <label>Month (1-12)</label>
+            <input type="number" min="1" max="12" name="month" required>
+
+            <label>Load Type</label>
+            <select name="load_type">
+                <option value="Light_Load">Light Load</option>
+                <option value="Medium_Load">Medium Load</option>
+                <option value="Maximum_Load">Maximum Load</option>
+            </select>
+
+            <label>Week Status</label>
+            <select name="week_status">
+                <option value="Weekday">Weekday</option>
+                <option value="Weekend">Weekend</option>
+            </select>
+
+            <label>Day of Week</label>
+            <select name="day_of_week">
+                <option value="Monday">Monday</option>
+                <option value="Tuesday">Tuesday</option>
+                <option value="Wednesday">Wednesday</option>
+                <option value="Thursday">Thursday</option>
+                <option value="Friday">Friday</option>
+                <option value="Saturday">Saturday</option>
+                <option value="Sunday">Sunday</option>
+            </select>
+
+            <button type="submit">Predict Energy Usage</button>
+        </form>
+
+        {% if prediction is not none %}
+        <div class="result">
+            <strong>Predicted Usage_kWh:</strong> {{ prediction }}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

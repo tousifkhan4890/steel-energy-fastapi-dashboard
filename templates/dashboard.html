@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - Steel Energy</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background-color: #f4f6f8; }
+        nav { background-color: #2c3e50; padding: 15px 30px; }
+        nav a { color: white; text-decoration: none; margin-right: 25px; font-size: 16px; }
+        nav a:hover { text-decoration: underline; }
+        .content { padding: 40px; }
+        h1 { color: #2c3e50; }
+        .chart-block { margin-bottom: 40px; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+        .chart-block img { max-width: 100%; height: auto; display: block; margin-top: 10px; }
+        .chart-block h3 { margin-top: 0; color: #34495e; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/predict">Prediction</a>
+    </nav>
+    <div class="content">
+        <h1>EDA & PCA Insights Dashboard</h1>
+
+        <div class="chart-block">
+            <h3>Scree Plot — Explained Variance per Component</h3>
+            <img src="/static/scree_plot.png" alt="Scree Plot">
+        </div>
+
+        <div class="chart-block">
+            <h3>Cumulative Explained Variance (95% Threshold)</h3>
+            <img src="/static/cumulative_variance.png" alt="Cumulative Variance">
+        </div>
+
+        <div class="chart-block">
+            <h3>RMSE Comparison: Original vs PCA-Reduced Models</h3>
+            <img src="/static/pca_rmse_comparison.png" alt="RMSE Comparison">
+        </div>
+
+        <div class="chart-block">
+            <h3>PCA Loading Heatmap</h3>
+            <img src="/static/pca_loading_heatmap.png" alt="PCA Loading Heatmap">
+        </div>
+    </div>
+</body>
+</html>
